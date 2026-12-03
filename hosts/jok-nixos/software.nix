@@ -14,9 +14,19 @@
 
     # Flatpak support
     ../../modules/nixos/flatpak.nix
+    # inputs.openchamber.nixosModules.openchamber
+  ];
+  
+  nixpkgs.overlays = [ 
+    # inputs.herdr.overlays.default 
   ];
 
   environment.systemPackages = with pkgs; [
+    # Herdr GUI app (herdr-app) — our own packaging of upstream's prebuilt
+    # binary, see ../../pkgs/herdr-gui.nix. The core runtime comes from the
+    # `herdr` flake overlay below (installed as `herdr`).
+    # (pkgs.callPackage ../../pkgs/herdr-gui.nix { })
+
     # Core
     vim
     wget
@@ -44,11 +54,11 @@
     resources
     python314
     ddcutil
-    vicinae
+    # vicinae
     cbonsai
-    t3code
+    # t3code
     pi-coding-agent
-    uxplay
+    # uxplay
     zsh
     ghostty
     uv
@@ -57,8 +67,28 @@
     refine
     pciutils
     yazi
-    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
+    fastfetch
+    # opencode-desktop
+    # gjs # unneeded really
+    # nushell
+    # Herdr core (`hc`, from ../../pkgs/herdr-core.nix) — the runtime the
+    # herdr-app GUI spawns and needs on PATH as `hc` (it validates via
+    # `hc --version` printing "hc ..."). Note: the `herdr` CLI from the
+    # herdr flake overlay above is a different, older tool the GUI ignores.
+    # (pkgs.callPackage ../../pkgs/herdr-core.nix { })
+    # inputs.openchamber.packages.${pkgs.system}.openchamber-desktop
+    lm_sensors
+    lact
   ];
+  
+  # services.openchamber = {
+  #    enable = true;
+  #    port = 2000;
+  #    host = "0.0.0.0";            # only with a password set
+  #    # uiPasswordFile = "/home/jokub/Documents/openchamber-secret";
+  #    user = "jokub";                 # runs as you, sees your projects/ssh/opencode config
+  #  };
 
   programs.firefox.enable = true;
 

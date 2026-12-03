@@ -53,7 +53,24 @@
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Herdr desktop app + herdr-core runtime (https://herdr.dev), packaged
+    # from upstream's prebuilt release binaries. Community packaging with an
+    # auto-update bot committing new versions.json on every Herdr release.
+    # MUST follow our nixpkgs: the app links GL/wayland/vulkan libs, and the
+    # wrapper's dlopen'ed EGL/vulkan must match the system's NVIDIA driver
+    # stack (same reasoning as the niri comment above).
+    # herdr-app-nix = {
+    #   url = "github:rodeyseijkens/herdr-app-nix";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    # herdr = {
+    #   url = "github:herdrdev/herdr";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+    # openchamber = {
+    #   url = "github:openchamber/openchamber";
+    # };
   };
 
   outputs = { 
