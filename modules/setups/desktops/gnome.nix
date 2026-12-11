@@ -65,6 +65,8 @@
           speed = -0.13;
         };
         "org/gnome/desktop/interface" = {
+          # interface font; size 11 = GNOME default (scaling handled below)
+          font-name = "JetBrains Mono 11";
           text-scaling-factor = 1.15;
         };
         "org/gnome/desktop/input-sources" = {
