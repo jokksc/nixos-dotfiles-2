@@ -15,10 +15,10 @@
       }:
       {
         imports = [
-          ../../modules/home/flatpak.nix
+          ../../../modules/home/flatpak.nix
         ];
         
-        services.flatpak.remotes [
+        services.flatpak.remotes = [
           {name = "appcenter"; location = "https://flatpak.elementary.io/repo.flatpakrepo";}
           {name = "flathub"; location = "https://dl.flathub.org/repo/flathub.flatpakrepo";}
         ];
