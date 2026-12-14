@@ -76,6 +76,9 @@
             (lib.hm.gvariant.mkTuple [ "xkb" "lt" ])
           ];
         };
+        "org/gnome/desktop/search-providers" = {
+          disabled = ["org.gnome.Nautilus.desktop"];
+        };
       };
 
       # gnome shell extensions managed via home-manager

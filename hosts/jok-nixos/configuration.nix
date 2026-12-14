@@ -6,7 +6,8 @@
   # System Modules
   imports = [
     # Desktop
-    ../../modules/setups/desktops/gnome.nix
+    # ../../modules/setups/desktops/gnome.nix
+    ../../modules/setups/desktops/pantheon.nix
     # ../../modules/setups/desktops/pond.nix
     # Enable Niri cachix in the bottom if u use pond.nix
 
