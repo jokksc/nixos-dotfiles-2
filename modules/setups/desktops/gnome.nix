@@ -68,6 +68,14 @@
           # interface font; size 11 = GNOME default (scaling handled below)
           # font-name = "JetBrains Mono 11";
           text-scaling-factor = 1.15;
+          # Force a VALID gtk-theme name. Electron/Chromium apps (Obsidian, …) derive
+          # nativeTheme from the GTK theme plumbing, and a nonexistent theme name —
+          # e.g. the 'io.elementary.stylesheet.blueberry' dconf value the Pantheon
+          # session leaves behind — makes them race at startup and drop the portal's
+          # "dark" answer, so they open light despite color-scheme=prefer-dark.
+          # Resetting this key fixes that (tested 2026-12-15). Pantheon sets it again
+          # when you log in there; HM re-applies it on the next rebuild/HM activation.
+          gtk-theme = "Adwaita";
         };
         "org/gnome/desktop/input-sources" = {
           sources = [
