@@ -666,6 +666,18 @@ in
         };
         networking.networkmanager.enable = lib.mkDefault true;
         hardware.bluetooth.enable = lib.mkDefault true;
+
+        # Calendar backend for gnome-calendar. It doesn't store events itself —
+        # it reads them through evolution-data-server (EDS) D-Bus services, and
+        # accounts come from gnome-online-accounts (goa-daemon). On GNOME these
+        # were pulled in by services.desktopManager.gnome.enable; under pond
+        # they must be enabled explicitly or gnome-calendar shows nothing.
+        # The user's calendar is a Radicale CalDAV account (webdav provider in
+        # ~/.config/goa-1.0/accounts.conf); its password lives in gnome-keyring.
+        services.gnome.evolution-data-server.enable = true;
+        services.gnome.gnome-online-accounts.enable = true;
+        # GLib TLS module so EDS can talk https to the CalDAV server.
+        services.gnome.glib-networking.enable = true;
       }
 
       (lib.mkIf cfg.lockscreen.enable {
@@ -735,7 +747,7 @@ in
               # from pond's own included config.kdl — don't rebind them here.
               binds = {
                 # Window management
-                "Mod+Return".action.spawn = "alacritty";
+                "Mod+Return".action.spawn = "ghostty";
                 "Mod+Q".action.close-window = { };
                 "Mod+F".action.maximize-column = { };
                 "Mod+Shift+F".action.fullscreen-window = { };

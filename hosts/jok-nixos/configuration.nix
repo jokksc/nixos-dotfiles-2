@@ -6,9 +6,9 @@
   # System Modules
   imports = [
     # Desktop
-    ../../modules/setups/desktops/gnome.nix
+    # ../../modules/setups/desktops/gnome.nix
     # ../../modules/setups/desktops/pantheon.nix
-    # ../../modules/setups/desktops/pond.nix
+    ../../modules/setups/desktops/pond.nix
     # Enable Niri cachix in the bottom if u use pond.nix
 
     # Software
@@ -121,14 +121,14 @@
   };
   
   nix.settings.extra-substituters = [
-    # "https://niri.cachix.org"
+    "https://niri.cachix.org"
     # "https://noctalia.cachix.org"
     "https://cache.nixos-cuda.org"
     # "https://nix-gaming.cachix.org"
     # "https://hyprland.cachix.org"
   ];
   nix.settings.extra-trusted-public-keys = [
-    # "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
+    "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
     # "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     # "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
