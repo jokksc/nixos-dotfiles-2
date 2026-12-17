@@ -29,6 +29,10 @@
     inputs.bootvine.nixosModules.default
   ];
 
+  # Hand-editable niri config: dotfiles/niri/config.kdl is linked out-of-store
+  # to ~/.config/niri/config.kdl — edit + save, niri hot-reloads, no rebuild.
+  programs.pond.niri.configFile = "/home/jokub/nixos-dotfiles-2/dotfiles/niri/config.kdl";
+
   # Home Modules
 
   home-manager.sharedModules = [(
