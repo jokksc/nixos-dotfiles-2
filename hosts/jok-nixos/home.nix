@@ -14,6 +14,7 @@ in
   home.username = (toString primaryUser);
   home.homeDirectory = "/home/jokub";
   home.stateVersion = "26.05";
+  home.userConfigDirectory = "/home/jokub/nixos-dotfiles-2";
 
 
 #  programs.git = {

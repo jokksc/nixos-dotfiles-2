@@ -393,7 +393,10 @@ let
 in
 {
   # Brings in programs.niri (flake settings module + home-manager integration).
-  imports = [ inputs.niri.nixosModules.niri ];
+  imports = [ 
+    inputs.niri.nixosModules.niri 
+    ../../nixos/gnome-apps-useful.nix
+  ];
 
   options.programs.pond = {
     enable = lib.mkOption {
@@ -526,6 +529,13 @@ in
             gnome-disk-utility
             gvfs
             gnome-calendar
+            decibels
+            gnome-calculator
+            gnome-clocks
+            papers
+            gnome-system-monitor
+            showtime
+            gnome-weather
           ]
           ++ lib.optional cfg.fastfetch.enable fastfetch
           ++ lib.optional cfg.shell.enable swayidle;

@@ -15,6 +15,7 @@
     # Flatpak support
     ../../modules/nixos/flatpak.nix
     # inputs.openchamber.nixosModules.openchamber
+    ../../modules/home/kitty.nix
   ];
   
   nixpkgs.overlays = [ 
@@ -80,6 +81,7 @@
     # inputs.openchamber.packages.${pkgs.system}.openchamber-desktop
     lm_sensors
     lact
+    zed-editor
   ];
   
   # services.openchamber = {

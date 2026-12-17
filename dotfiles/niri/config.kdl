@@ -63,10 +63,10 @@ output "DP-1" {
 layout {
     gaps 10                          // matches the sidebar's desktop gutter
     struts {
-        left 0
-        right 0
-        top 0
-        bottom 0
+        left 64
+        right 64
+        top 64
+        bottom 64
     }
     center-focused-column "never"    // don't auto-center focused column
     always-center-single-column
@@ -74,21 +74,43 @@ layout {
     background-color "transparent"   // needed for the pond wallpaper
 
     focus-ring {
-        width 2
-        active-color "#8a8a8a99"
+        width 3
+        //active-color "#8a8a8a99"
+        active-color "#c1c4e6"
         inactive-color "#50505055"
     }
 
     border {
         off
+        urgent-color "#9b0000"
     }
 
     preset-column-widths {
         proportion 0.33333
         proportion 0.5
         proportion 0.66667
+        proportion 1.0
     }
+    
+    //shadow {
+    //  on
+    //}
+    
+    
 }
+
+//workspace "focus" {
+//  layout {
+//    gaps 32
+//    
+//    struts {
+//      left 64
+//      right 64
+//      bottom 64
+//      top 64
+//    }
+//  }
+//}
 
 // ─────────────── Animations (pond defaults) ───────────────
 animations {
@@ -139,7 +161,8 @@ environment {
 
 cursor {
     xcursor-theme "capitaine-cursors"
-    xcursor-size 24
+    //xcursor-theme "adwaita_cursors"
+    xcursor-size 32
 }
 
 // NVIDIA: pin the render device (remove this block on non-NVIDIA machines).
@@ -181,9 +204,10 @@ window-rule {
     open-focused false
 }
 
+
 gestures {
     hot-corners {
-        off
+        // off
     }
 }
 
@@ -220,7 +244,8 @@ binds {
     // ── Window management ──
     Mod+Return { spawn "ghostty"; }
     Mod+Q { close-window; }
-    Mod+F { maximize-column; }
+    //Mod+F { maximize-column; }
+    Mod+F { maximize-window-to-edges; }
     Mod+Shift+F { fullscreen-window; }
     Mod+W { toggle-column-tabbed-display; }
     // Mod+V is clipboard history in pond; floating lives here now.
@@ -271,6 +296,12 @@ binds {
     // ── Help + session ──
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Shift+E { quit; }
+    
+    Mod+Tab { toggle-overview; }
+    //Meta { toggle-overview; }
+    
+    Mod+WheelScrollDown cooldown-ms=150 { focus-column-left; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-column-right; }
 }
 
 // ─────────────── Pond shell integration ───────────────
