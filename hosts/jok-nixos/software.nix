@@ -15,7 +15,6 @@
     # Flatpak support
     ../../modules/nixos/flatpak.nix
     # inputs.openchamber.nixosModules.openchamber
-    ../../modules/home/kitty.nix
   ];
   
   nixpkgs.overlays = [ 
@@ -134,6 +133,7 @@
           # My Modules
           ../../modules/home/prismlauncher.nix
           ../../modules/home/flatpak.nix
+          ../../modules/home/kitty.nix
 
           # homeModules
           inputs.zen-browser.homeModules.beta

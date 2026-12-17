@@ -1,12 +1,14 @@
 { lib, config, pkgs, ...}:
 let
-  kittyConfPath = "${home.userConfigDirectory}/dotfiles/kitty/kitty.conf"
+  kittyConfPath = "${config.home.homeDirectory}/nixos-dotfiles-2/dotfiles/kitty";
 in
 {
-  programs.kitty.enable = true;
+  home.packages = with pkgs; [
+    kitty
+  ];
   
   home.file = {
     ".config/kitty/kitty.conf".source =
-      config.lib.file.mkOutOfStoreSymlink "${kittyConfPath}";
+      config.lib.file.mkOutOfStoreSymlink "${kittyConfPath}/kitty.conf";
   };
 }

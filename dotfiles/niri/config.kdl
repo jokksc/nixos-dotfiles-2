@@ -242,7 +242,8 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "qs" "-c" "pond-shell" "ipc" "call" "brightness" "decrease"; }
 
     // ── Window management ──
-    Mod+Return { spawn "ghostty"; }
+    //Mod+Return { spawn "ghostty"; }
+    Mod+Return { spawn "kitty"; }
     Mod+Q { close-window; }
     //Mod+F { maximize-column; }
     Mod+F { maximize-window-to-edges; }
