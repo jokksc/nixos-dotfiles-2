@@ -515,6 +515,9 @@ in
             wl-clipboard
             vicinae # the launcher pond's Mod+Space/Mod+V spawn (system profile
             # path, patched into the included config.kdl)
+            # niri (25.08+) auto-spawns xwayland-satellite and sets DISPLAY for
+            # X11 apps (Minecraft, older GTK/Qt tools) — only if it's in PATH.
+            xwayland-satellite
           ]
           ++ lib.optionals cfg.shell.enable [
             # Core desktop apps that used to come with the full GNOME suite
