@@ -11,7 +11,7 @@
   ];
   
   imports = [
-    inputs.niri.nixosModules.niri
+    # inputs.niri.nixosModules.niri
     inputs.noctalia.nixosModules.default
     inputs.stylix.nixosModules.stylix
   ];
@@ -22,7 +22,7 @@
   # Use niri-flake's own prebuilt package (built against its nixpkgs) so it
   # comes from niri.cachix.org instead of compiling from source. This is the
   # exact build the niri-flake settings schema targets.
-  programs.niri.package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-stable;
+  # programs.niri.package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-stable;
 
   xdg.portal = {
     enable = true;
@@ -105,7 +105,7 @@
       imports = [
         ../../home/niri.nix
         ../../home/noctalia.nix
-        ../../home/stylix.nix # obsidian theming is disabled
+        # ../../home/stylix.nix # obsidian theming is disabled
 
         inputs.stylix.homeModules.stylix
       ];

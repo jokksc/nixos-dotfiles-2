@@ -8,7 +8,8 @@
     # Desktop
     # ../../modules/setups/desktops/gnome.nix
     # ../../modules/setups/desktops/pantheon.nix
-    ../../modules/setups/desktops/pond.nix
+    # ../../modules/setups/desktops/pond.nix
+    ../../modules/setups/desktops/niri-2.nix
     # Enable Niri cachix in the bottom if u use pond.nix
 
     # Software
