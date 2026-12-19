@@ -80,7 +80,9 @@
     # inputs.openchamber.packages.${pkgs.system}.openchamber-desktop
     lm_sensors
     lact
-    zed-editor
+    # zed-editor
+    neovim
+    micro
   ];
   
   # services.openchamber = {
