@@ -10,7 +10,8 @@
 {
   home.shellAliases = {
     btw = "echo i use nixos btw";
-    nrs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles-2#jok-nixos";
+    # nrs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles-2#jok-nixos";
+    nrs = "sudo -v && nixos-rebuild switch --flake ~/nixos-dotfiles-2#jok-nixos --log-format internal-json |& rom";
     nrs2 = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles-2#jokub-vm";
     syu = "sudo nix flake update --flake ~/nixos-dotfiles-2 && sudo nixos-rebuild switch --flake ~/nixos-dotfiles-2#jok-nixos";
   };

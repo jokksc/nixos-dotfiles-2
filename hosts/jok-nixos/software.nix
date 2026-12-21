@@ -85,6 +85,8 @@
     micro
     imagemagick
     python315
+    rom
+    kdePackages.kate
   ];
   
   # services.openchamber = {
