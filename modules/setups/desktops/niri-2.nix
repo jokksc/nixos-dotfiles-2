@@ -4,7 +4,7 @@ let
   # Inlined from pond.nix's programs.pond.ui.* — those options don't exist in
   # this module (programs.pond is pond's, not niri-2's), so pin them here.
   font = "Inter";
-  textScale = 1.0;
+  textScale = 1.15;
   gtkXftDpi = toString (builtins.floor (builtins.div (builtins.mul 98304 (builtins.mul textScale 100)) 100));
 in
 
@@ -58,6 +58,7 @@ in
     gnome-system-monitor
     showtime
     gnome-weather
+    capitaine-cursors
   ];
 
   fonts.packages = [ pkgs.inter ];
@@ -71,6 +72,10 @@ in
   
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
+    # Qt apps scale point-sized fonts with this (GNOME's 1.15 text scale
+    # equivalent; 96 × 1.15 = 110.4 → 110). Pixel-sized QML (noctalia's own
+    # panels) is unaffected — use output scale for those.
+    QT_FONT_DPI = toString (builtins.floor (builtins.div (builtins.mul 96 (builtins.mul textScale 100)) 100));
   };
   
   environment.etc = {
@@ -123,14 +128,16 @@ in
   home-manager.sharedModules = [(
     { config, lib, pkgs, ... }:
     let
-      niriConfigPath = "${config.home.homeDirectory}/nixos-dotfiles-2/dotfiles/niri/config.kdl";
-      noctaliaConfigPath = "${config.home.homeDirectory}/nixos-dotfiles-2/dotfiles/noctalia/config.toml"
+      niriConfigPath = "${config.home.homeDirectory}/nixos-dotfiles-2/dotfiles/niri-2/config.kdl";
+      noctaliaConfigPath = "${config.home.homeDirectory}/nixos-dotfiles-2/dotfiles/noctalia/config.toml";
     in
     {
       imports = [
         # Noctalia package (noctalia.cachix.org) + systemd user service that
-        # starts the shell with the niri session.
-        # ../../home/noctalia.nix
+        # starts the shell with the niri session. Without this import nothing
+        # installs or starts the shell — programs.noctalia.enable at the
+        # system level alone does nothing.
+        ../../home/noctalia.nix
       ];
       
       home.file.".config/niri/config.kdl".source =

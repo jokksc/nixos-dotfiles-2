@@ -83,6 +83,8 @@
     # zed-editor
     neovim
     micro
+    imagemagick
+    python315
   ];
   
   # services.openchamber = {
